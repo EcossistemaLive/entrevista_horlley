@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-pt">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,7 +18,7 @@
             --live-glass-hover: rgba(15, 45, 75, 0.90);
             --glass-blur: blur(20px) saturate(180%);
             
-            /* --- Luz & Acção --- */
+            /* --- Luz & Ação --- */
             --live-accent: #00e800;
             --live-accent-dim: rgba(0, 232, 0, 0.15);
             --live-danger: #ff3b3b;
@@ -97,6 +97,7 @@
             box-shadow: 0 0 20px rgba(0, 232, 0, 0.1);
         }
 
+        /* --- Tipografia Semântica --- */
         .section-title {
             font-size: 0.9rem;
             color: var(--live-accent);
@@ -133,7 +134,59 @@
             text-align: justify;
         }
 
-        /* --- SWOT Grid --- */
+        /* --- Destaques no Texto (Strong customizado) --- */
+        strong {
+            color: #fff;
+            font-weight: 700;
+            border-bottom: 1px solid var(--live-accent-dim);
+        }
+
+        /* --- Tabela STAR --- */
+        .star-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .star-row {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .star-row:hover {
+            transform: translateX(10px);
+            border-color: var(--live-accent);
+        }
+
+        .star-icon {
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--live-accent);
+        }
+
+        .star-content {
+            padding: 1.5rem;
+        }
+
+        .star-label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #888;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Matriz SWOT --- */
         .swot-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -161,6 +214,18 @@
             display: block;
             letter-spacing: 1px;
         }
+
+        /* --- Skills Grid --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .skill-group { margin-bottom: 1.5rem; }
+        .skill-header { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.85rem; font-weight: 600; }
+        .skill-bar-bg { background: rgba(255, 255, 255, 0.05); height: 8px; border-radius: 4px; overflow: hidden; }
+        .skill-bar-fill { background: var(--live-accent); height: 100%; border-radius: 4px; transition: width 1.5s var(--spring-bounce); }
 
         /* --- Score Dashboard --- */
         .score-dashboard {
@@ -191,19 +256,7 @@
             color: #777;
         }
 
-        /* --- Skills --- */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-        }
-
-        .skill-group { margin-bottom: 1.5rem; }
-        .skill-header { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.85rem; font-weight: 600; }
-        .skill-bar-bg { background: rgba(255, 255, 255, 0.05); height: 8px; border-radius: 4px; overflow: hidden; }
-        .skill-bar-fill { background: var(--live-accent); height: 100%; border-radius: 4px; transition: width 1.5s var(--spring-bounce); }
-
-        /* --- Timeline --- */
+        /* --- Timeline de Imersão --- */
         .test-plan {
             background: linear-gradient(135deg, rgba(0, 232, 0, 0.05) 0%, transparent 100%);
             border: 1px solid var(--border-active);
@@ -232,7 +285,16 @@
             box-shadow: 0 0 10px var(--live-accent);
         }
 
-        /* --- Buttons --- */
+        /* --- Footer --- */
+        footer {
+            margin-top: 5rem;
+            padding: 3rem;
+            text-align: center;
+            border-top: 1px solid var(--border-subtle);
+            color: #555;
+            font-size: 0.85rem;
+        }
+
         .btn-elite {
             display: inline-flex;
             align-items: center;
@@ -254,17 +316,6 @@
             box-shadow: 0 15px 30px rgba(0, 232, 0, 0.3);
         }
 
-        footer {
-            margin-top: 5rem;
-            padding: 3rem;
-            text-align: center;
-            border-top: 1px solid var(--border-subtle);
-            color: #555;
-            font-size: 0.85rem;
-        }
-
-        footer a { color: var(--live-accent); text-decoration: none; }
-
         @media (max-width: 850px) {
             .swot-grid, .score-dashboard, .skills-grid { grid-template-columns: 1fr; }
             header { flex-direction: column; gap: 2rem; }
@@ -280,90 +331,140 @@
             <div class="brand-meta">
                 <img src="https://raw.githubusercontent.com/Clebito2/ConsultoriaLive/main/Logo%20live%20oficial-21.png" alt="Live Consultoria" style="height: 45px; margin-bottom: 1.5rem;">
                 <h1>Horlley Pereira</h1>
-                <p>Parecer Técnico de Alinhamento para Contratação | Vendedor Externo (Goianita Pró)</p>
+                <p>Parecer Técnico de Alinhamento para Contratação | Unidade Casa Goianita</p>
             </div>
             <div class="status-badge">
                 <i data-lucide="check-circle"></i> Resultado: RECOMENDADO
             </div>
         </header>
 
-        <!-- DIAGNÓSTICO -->
+        <!-- DIAGNÓSTICO (O PIVÔ DE CARREIRA) -->
         <div class="card">
-            <h2 class="section-title"><i data-lucide="briefcase"></i> Diagnóstico Híbrido: Comercial & Logístico</h2>
+            <h2 class="section-title"><i data-lucide="history"></i> Diagnóstico de Trajetória e Redirecionamento de Perfil</h2>
             <div class="analytica-text">
                 <p style="margin-bottom: 1rem;">
-                    Horlley apresenta um perfil estratégico singular para o momento atual da Casa Goianita. Ele combina uma **agressividade comercial "Hunter"** (validada por vendas de alto ticket no setor óptico e experiência em telefonia ativa) com uma **disciplina operacional logística** adquirida no Fujioka e em indústrias de confecção.
+                    <strong>Contexto da Candidatura:</strong> Horlley candidatou-se inicialmente para a vaga de <strong>Auxiliar de Cobrança</strong>. No entanto, durante a condução da entrevista estruturada, a nossa inteligência de seleção detectou inconsistências no <em>fit</em> para uma função puramente administrativa e repetitiva. O candidato demonstrou ambição financeira e energia vital incompatíveis com o confinamento de escritório.
+                </p>
+                <p style="margin-bottom: 1rem;">
+                    <strong>Identificação do Potencial Hunter:</strong> Ao aprofundarmos na sua trajetória, identificamos uma sólida experiência em vendas consultivas (Lentes de Contato de alto ticket - R$ 10k) e telefonia ativa. Este perfil <strong>"Híbrido de Elite"</strong> combina a agressividade comercial necessária para a expansão da <strong>Goianita Pró</strong> (Vendas Externas B2B para hotéis e restaurantes) com a disciplina logística adquirida em passagens anteriores pelo Fujioka.
                 </p>
                 <p>
-                    Esta dualidade permite que ele atue com excelência na **Goianita Pró**, abrindo mercado B2B em hotéis e restaurantes, ao mesmo tempo que possui a *expertise* técnica necessária para liderar ou apoiar o **Balanço de Estoque** crítico do dia 24/25. Ele compreende a linguagem de "Curva ABC", conferência e organização de gôndolas, eliminando a curva de aprendizado operacional.
+                    <strong>Validação de Compromisso (A Prova de Fogo):</strong> Quando confrontado sobre a possibilidade de um contrato <em>spot</em> para auxiliar no Balanço de Estoque do fim de semana, o candidato demonstrou disponibilidade imediata e humildade operacional. Esta atitude validou a sua resiliência e vontade de "fazer acontecer", confirmando-o como um ativo estratégico multifuncional para a Casa Goianita.
                 </p>
             </div>
         </div>
 
-        <!-- SWOT -->
+        <!-- ANÁLISE STAR DETALHADA -->
         <div class="card">
-            <h2 class="section-title"><i data-lucide="crosshair"></i> Matriz Estratégica (SWOT)</h2>
+            <h2 class="section-title"><i data-lucide="target"></i> Análise Comportamental (Método STAR)</h2>
+            <div class="star-container">
+                
+                <div class="star-row">
+                    <div class="star-icon">S</div>
+                    <div class="star-content">
+                        <span class="star-label">Situação (Contexto)</span>
+                        <p>Cenário de varejo óptico (lentes de contato e grau) com alta concorrência e necessidade de vender produtos de valor agregado (Ticket Alto) para clientes exigentes.</p>
+                    </div>
+                </div>
+
+                <div class="star-row">
+                    <div class="star-icon">T</div>
+                    <div class="star-content">
+                        <span class="star-label">Tarefa (Desafio)</span>
+                        <p>Convencer o cliente a investir em uma solução premium (R$ 10.000,00) ao invés da opção básica, utilizando argumentos técnicos e consultivos.</p>
+                    </div>
+                </div>
+
+                <div class="star-row">
+                    <div class="star-icon">A</div>
+                    <div class="star-content">
+                        <span class="star-label">Ação (Comportamento)</span>
+                        <p>Utilizou técnicas de Venda Consultiva (SPIN Selling implícito), focando na dor do cliente (conforto, saúde ocular) e não apenas no preço. Demonstrou domínio técnico do produto para gerar autoridade.</p>
+                    </div>
+                </div>
+
+                <div class="star-row">
+                    <div class="star-icon">R</div>
+                    <div class="star-content">
+                        <span class="star-label">Resultado (Entrega)</span>
+                        <p>Fechamento de vendas complexas e fidelização de carteira. Esta competência é diretamente transferível para a venda de enxovais de hotelaria na Goianita Pró.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- MATRIZ ESTRATÉGICA (SWOT) -->
+        <div class="card">
+            <h2 class="section-title"><i data-lucide="scan-eye"></i> Matriz Estratégica (Insights do Candidato)</h2>
             <div class="swot-grid">
                 <div class="swot-item swot-forcas">
-                    <span class="swot-title" style="color: var(--live-accent);">Pontos Fortes (Strengths)</span>
+                    <span class="swot-title" style="color: var(--live-accent);">Forças (Strengths)</span>
                     <ul style="font-size: 0.8rem; padding-left: 1.2rem; color: #ccc;">
-                        <li><strong>Perfil Hunter B2B:</strong> Não tem timidez para prospecção ativa e visitas externas.</li>
-                        <li><strong>Background Logístico:</strong> Experiência comprovada em balanço, recebimento e expedição (Fujioka).</li>
-                        <li><strong>Venda Consultiva:</strong> Histórico de venda de lentes de alto valor (R$ 10k), ideal para equipamentos de hotelaria.</li>
+                        <li>Perfil "Hunter" natural com baixa inibição para prospecção externa.</li>
+                        <li>Background Logístico (Recebimento/Conferência) útil para o Balanço.</li>
+                        <li>Domínio de CRM e Funil de Vendas (expertise rara para nível operacional).</li>
                     </ul>
                 </div>
                 <div class="swot-item swot-fraquezas">
                     <span class="swot-title" style="color: #f1c40f;">Pontos de Atenção (Weaknesses)</span>
                     <ul style="font-size: 0.8rem; padding-left: 1.2rem; color: #ccc;">
-                        <li>Currículo com passagens em áreas diversas pode sugerir falta de foco se não bem gerido.</li>
-                        <li>Necessidade de retornar aos estudos pode impactar horários futuros (a alinhar).</li>
+                        <li>Currículo generalista pode indicar falta de foco se não houver liderança forte.</li>
+                        <li>Possível frustração se alocado em funções 100% internas (Cobrança).</li>
                     </ul>
                 </div>
                 <div class="swot-item swot-oportunidades">
                     <span class="swot-title" style="color: #3498db;">Oportunidades (Opportunities)</span>
                     <ul style="font-size: 0.8rem; padding-left: 1.2rem; color: #ccc;">
-                        <li><strong>"Coringa" Operacional:</strong> Peça-chave para a organização imediata do estoque (Balanço).</li>
-                        <li>Expansão da carteira Goianita Pró através de prospecção técnica.</li>
+                        <li>Peça-chave para a força-tarefa de Balanço de Estoque (Imediato).</li>
+                        <li>Expansão da carteira B2B (Hotéis/Restaurantes) com prospecção técnica.</li>
                     </ul>
                 </div>
                 <div class="swot-item swot-ameacas">
                     <span class="swot-title" style="color: var(--live-danger);">Riscos (Threats)</span>
                     <ul style="font-size: 0.8rem; padding-left: 1.2rem; color: #ccc;">
-                        <li>Adaptação à rotina externa (sol/rua) vs conforto de shopping/escritório anterior.</li>
-                        <li>Concorrência de empresas de logística pura devido à sua formação.</li>
+                        <li>Concorrência de distribuidoras logísticas devido à formação na área.</li>
+                        <li>Adaptação à rotina de rua (Sol/Chuva) após períodos em Shopping.</li>
                     </ul>
                 </div>
             </div>
         </div>
 
-        <!-- SKILLS -->
+        <!-- AVALIAÇÃO DE SKILLS -->
         <div class="card">
-            <h2 class="section-title"><i data-lucide="layers"></i> Matriz de Competências (Skills)</h2>
+            <h2 class="section-title"><i data-lucide="sliders"></i> Ficha de Avaliação por Competências</h2>
             <div class="skills-grid">
                 <div>
+                    <h3 style="font-size: 0.85rem; margin-bottom: 1rem; color: #aaa;">COMPETÊNCIAS COMERCIAIS</h3>
+                    
                     <div class="skill-group">
                         <div class="skill-header"><span>Prospecção Ativa (Hunter)</span><span>90%</span></div>
                         <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 90%;"></div></div>
                     </div>
-                    <div class="skill-group">
-                        <div class="skill-header"><span>Logística e Organização (5S)</span><span>85%</span></div>
-                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 85%;"></div></div>
-                    </div>
-                </div>
-                <div>
+
                     <div class="skill-group">
                         <div class="skill-header"><span>Negociação B2B (Alto Ticket)</span><span>88%</span></div>
                         <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 88%;"></div></div>
                     </div>
+                </div>
+
+                <div>
+                    <h3 style="font-size: 0.85rem; margin-bottom: 1rem; color: #aaa;">COMPETÊNCIAS OPERACIONAIS</h3>
+
                     <div class="skill-group">
-                        <div class="skill-header"><span>Resiliência e Contorno de Objeções</span><span>92%</span></div>
-                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 92%;"></div></div>
+                        <div class="skill-header"><span>Logística e Organização (5S)</span><span>85%</span></div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 85%;"></div></div>
+                    </div>
+
+                    <div class="skill-group">
+                        <div class="skill-header"><span>Flexibilidade e Disponibilidade</span><span>95%</span></div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 95%;"></div></div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- SCORECARD -->
+        <!-- SCORECARD FINAL -->
         <div class="card">
             <h2 class="section-title"><i data-lucide="activity"></i> Scorecard Quantitativo Final</h2>
             <div class="score-dashboard">
@@ -373,7 +474,7 @@
                 </div>
                 <div class="score-card">
                     <span class="score-val">4.8</span>
-                    <span class="score-label">Técnica (Vendas+Log)</span>
+                    <span class="score-label">Técnica (Híbrida)</span>
                 </div>
                 <div class="score-card">
                     <span class="score-val">4.5</span>
@@ -392,19 +493,19 @@
 
         <!-- PLANO DE IMERSÃO -->
         <div class="card test-plan">
-            <h2 class="section-title" style="color: var(--live-accent);"><i data-lucide="zap"></i> Plano de Imersão e Validação (3 Dias)</h2>
+            <h2 class="section-title" style="color: var(--live-accent);"><i data-lucide="zap"></i> Plano de Ação Imediata (Balanço & Vendas)</h2>
             <div class="timeline">
                 <div class="timeline-item">
-                    <h4 style="color: #fff;">Dia 1: Aculturação e Catálogo Técnico</h4>
-                    <p class="analytica-text">Imersão no mix de produtos da Goianita Pró. Entendimento do perfil de cliente (Hotelaria/Restaurantes) e parametrização de metas.</p>
+                    <h4 style="color: #fff;">Fase 1: Balanço Tático (Fim de Semana)</h4>
+                    <p class="analytica-text">Integração imediata via contrato <em>spot</em> para a força-tarefa de contagem de estoque. Objetivo: Validar disciplina, pontualidade e capacidade de organização logística sob pressão.</p>
                 </div>
                 <div class="timeline-item">
-                    <h4 style="color: #fff;">Dia 2: Teste de Campo e Logística (Balanço)</h4>
-                    <p class="analytica-text"><strong>Manhã:</strong> Acompanhamento de rota externa. <strong>Tarde:</strong> Avaliação prática de organização de estoque e contagem (validação da skill logística para o dia 24).</p>
+                    <h4 style="color: #fff;">Fase 2: Aculturação Goianita Pró</h4>
+                    <p class="analytica-text">Após aprovação no Balanço, iniciar imersão no catálogo técnico de hotelaria. Parametrização de metas de prospecção e definição de rotas externas.</p>
                 </div>
                 <div class="timeline-item">
-                    <h4 style="color: #fff;">Dia 3: Prospecção Real e Fechamento</h4>
-                    <p class="analytica-text">Execução de rota autônoma com foco em abertura de novos clientes. Reunião final para definição de contrato e alinhamento do apoio ao Balanço.</p>
+                    <h4 style="color: #fff;">Fase 3: Rota Autônoma</h4>
+                    <p class="analytica-text">Liberação para visitas B2B com foco em abertura de novos CNPJs. Acompanhamento semanal de Pipeline e conversão.</p>
                 </div>
             </div>
         </div>
@@ -412,7 +513,7 @@
         <!-- FOOTER ACTIONS -->
         <div style="text-align: center; margin-top: 3rem;">
             <a href="https://drive.google.com/file/d/16hOBXuqLk1lAOF3duWYv9qiN2YhAXAcF/view?usp=sharing" target="_blank" class="btn-elite">
-                <i data-lucide="external-link"></i> ACESSAR CURRÍCULO COMPLETO
+                <i data-lucide="external-link"></i> ACESSAR CV COMPLETO
             </a>
             <p style="margin-top: 2rem; font-size: 0.8rem; color: #555;">Documento gerado sob as diretrizes do Sistema Elite V6.0 - Live Consultoria</p>
         </div>
@@ -426,7 +527,6 @@
     <script>
         lucide.createIcons();
 
-        // Animação de entrada
         document.addEventListener('DOMContentLoaded', () => {
             const cards = document.querySelectorAll('.card');
             cards.forEach((card, index) => {
