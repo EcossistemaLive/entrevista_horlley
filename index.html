@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parecer de Alinhamento - Horlley Pereira | Live Consultoria</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            /* --- Atmosfera (Backgrounds) --- */
+            --live-deep: #06192a;
+            
+            /* --- Superfícies (Refractive Glass) --- */
+            --live-glass: rgba(10, 36, 61, 0.75);
+            --live-glass-hover: rgba(15, 45, 75, 0.90);
+            --glass-blur: blur(20px) saturate(180%);
+            
+            /* --- Luz & Acção --- */
+            --live-accent: #00e800;
+            --live-accent-dim: rgba(0, 232, 0, 0.15);
+            --live-danger: #ff3b3b;
+            --kinetic-gradient: linear-gradient(135deg, #ffffff 0%, #a0a0a0 50%, #00e800 100%);
+            
+            /* --- Física de Animação --- */
+            --spring-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --ease-fluid: cubic-bezier(0.4, 0.0, 0.2, 1);
+            
+            /* --- Bordas --- */
+            --border-subtle: rgba(255, 255, 255, 0.1);
+            --border-active: rgba(0, 232, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--live-deep);
+            background-image: url('https://www.transparenttextures.com/patterns/cubes.png'), 
+                              radial-gradient(circle at 50% 50%, rgba(10, 36, 61, 1) 0%, rgba(6, 25, 42, 1) 100%);
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        /* --- Header --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 4rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .brand-meta h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: var(--kinetic-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+        }
+
+        .brand-meta p {
+            color: #888;
+            margin-top: 0.5rem;
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--live-accent-dim);
+            color: var(--live-accent);
+            padding: 0.7rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 700;
+            border: 1px solid var(--border-active);
+            box-shadow: 0 0 20px rgba(0, 232, 0, 0.1);
+        }
+
+        .section-title {
+            font-size: 0.9rem;
+            color: var(--live-accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 600;
+        }
+
+        .card {
+            background: var(--live-glass);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            transition: all 0.5s var(--ease-fluid);
+        }
+
+        .card:hover {
+            border-color: var(--border-active);
+            background: var(--live-glass-hover);
+        }
+
+        .analytica-text {
+            font-family: 'Merriweather', serif;
+            font-size: 1.05rem;
+            color: #d1d1d1;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        /* --- SWOT Grid --- */
+        .swot-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .swot-item {
+            padding: 1.5rem;
+            border-radius: 16px;
+            background: rgba(0, 0, 0, 0.2);
+            border-left: 4px solid #444;
+        }
+
+        .swot-forcas { border-color: var(--live-accent); }
+        .swot-fraquezas { border-color: #f1c40f; }
+        .swot-oportunidades { border-color: #3498db; }
+        .swot-ameacas { border-color: var(--live-danger); }
+
+        .swot-title {
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+            display: block;
+            letter-spacing: 1px;
+        }
+
+        /* --- Score Dashboard --- */
+        .score-dashboard {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            text-align: center;
+        }
+
+        .score-card {
+            padding: 2rem 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .score-val {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--live-accent);
+            display: block;
+        }
+
+        .score-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #777;
+        }
+
+        /* --- Skills --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .skill-group { margin-bottom: 1.5rem; }
+        .skill-header { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.85rem; font-weight: 600; }
+        .skill-bar-bg { background: rgba(255, 255, 255, 0.05); height: 8px; border-radius: 4px; overflow: hidden; }
+        .skill-bar-fill { background: var(--live-accent); height: 100%; border-radius: 4px; transition: width 1.5s var(--spring-bounce); }
+
+        /* --- Timeline --- */
+        .test-plan {
+            background: linear-gradient(135deg, rgba(0, 232, 0, 0.05) 0%, transparent 100%);
+            border: 1px solid var(--border-active);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 2px solid var(--live-accent-dim);
+        }
+
+        .timeline-item {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.45rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: var(--live-accent);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--live-accent);
+        }
+
+        /* --- Buttons --- */
+        .btn-elite {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--live-accent);
+            color: var(--live-deep);
+            padding: 1.2rem 2.5rem;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.4s var(--spring-bounce);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-elite:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 232, 0, 0.3);
+        }
+
+        footer {
+            margin-top: 5rem;
+            padding: 3rem;
+            text-align: center;
+            border-top: 1px solid var(--border-subtle);
+            color: #555;
+            font-size: 0.85rem;
+        }
+
+        footer a { color: var(--live-accent); text-decoration: none; }
+
+        @media (max-width: 850px) {
+            .swot-grid, .score-dashboard, .skills-grid { grid-template-columns: 1fr; }
+            header { flex-direction: column; gap: 2rem; }
+            .brand-meta h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- HEADER -->
+        <header>
+            <div class="brand-meta">
+                <img src="https://raw.githubusercontent.com/Clebito2/ConsultoriaLive/main/Logo%20live%20oficial-21.png" alt="Live Consultoria" style="height: 45px; margin-bottom: 1.5rem;">
+                <h1>Horlley Pereira</h1>
+                <p>Parecer Técnico de Alinhamento para Contratação | Vendedor Externo (Goianita Pró)</p>
+            </div>
+            <div class="status-badge">
+                <i data-lucide="check-circle"></i> Resultado: RECOMENDADO
+            </div>
+        </header>
+
+        <!-- DIAGNÓSTICO -->
+        <div class="card">
+            <h2 class="section-title"><i data-lucide="briefcase"></i> Diagnóstico Híbrido: Comercial & Logístico</h2>
+            <div class="analytica-text">
+                <p style="margin-bottom: 1rem;">
+                    Horlley apresenta um perfil estratégico singular para o momento atual da Casa Goianita. Ele combina uma **agressividade comercial "Hunter"** (validada por vendas de alto ticket no setor óptico e experiência em telefonia ativa) com uma **disciplina operacional logística** adquirida no Fujioka e em indústrias de confecção.
+                </p>
+                <p>
+                    Esta dualidade permite que ele atue com excelência na **Goianita Pró**, abrindo mercado B2B em hotéis e restaurantes, ao mesmo tempo que possui a *expertise* técnica necessária para liderar ou apoiar o **Balanço de Estoque** crítico do dia 24/25. Ele compreende a linguagem de "Curva ABC", conferência e organização de gôndolas, eliminando a curva de aprendizado operacional.
+                </p>
+            </div>
+        </div>
+
+        <!-- SWOT -->
+        <div class="card">
+            <h2 class="section-title"><i data-lucide="crosshair"></i> Matriz Estratégica (SWOT)</h2>
+            <div class="swot-grid">
+                <div class="swot-item swot-forcas">
+                    <span class="swot-title" style="color: var(--live-accent);">Pontos Fortes (Strengths)</span>
+                    <ul style="font-size: 0.8rem; padding-left: 1.2rem; color: #ccc;">
+                        <li><strong>Perfil Hunter B2B:</strong> Não tem timidez para prospecção ativa e visitas externas.</li>
+                        <li><strong>Background Logístico:</strong> Experiência comprovada em balanço, recebimento e expedição (Fujioka).</li>
+                        <li><strong>Venda Consultiva:</strong> Histórico de venda de lentes de alto valor (R$ 10k), ideal para equipamentos de hotelaria.</li>
+                    </ul>
+                </div>
+                <div class="swot-item swot-fraquezas">
+                    <span class="swot-title" style="color: #f1c40f;">Pontos de Atenção (Weaknesses)</span>
+                    <ul style="font-size: 0.8rem; padding-left: 1.2rem; color: #ccc;">
+                        <li>Currículo com passagens em áreas diversas pode sugerir falta de foco se não bem gerido.</li>
+                        <li>Necessidade de retornar aos estudos pode impactar horários futuros (a alinhar).</li>
+                    </ul>
+                </div>
+                <div class="swot-item swot-oportunidades">
+                    <span class="swot-title" style="color: #3498db;">Oportunidades (Opportunities)</span>
+                    <ul style="font-size: 0.8rem; padding-left: 1.2rem; color: #ccc;">
+                        <li><strong>"Coringa" Operacional:</strong> Peça-chave para a organização imediata do estoque (Balanço).</li>
+                        <li>Expansão da carteira Goianita Pró através de prospecção técnica.</li>
+                    </ul>
+                </div>
+                <div class="swot-item swot-ameacas">
+                    <span class="swot-title" style="color: var(--live-danger);">Riscos (Threats)</span>
+                    <ul style="font-size: 0.8rem; padding-left: 1.2rem; color: #ccc;">
+                        <li>Adaptação à rotina externa (sol/rua) vs conforto de shopping/escritório anterior.</li>
+                        <li>Concorrência de empresas de logística pura devido à sua formação.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SKILLS -->
+        <div class="card">
+            <h2 class="section-title"><i data-lucide="layers"></i> Matriz de Competências (Skills)</h2>
+            <div class="skills-grid">
+                <div>
+                    <div class="skill-group">
+                        <div class="skill-header"><span>Prospecção Ativa (Hunter)</span><span>90%</span></div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 90%;"></div></div>
+                    </div>
+                    <div class="skill-group">
+                        <div class="skill-header"><span>Logística e Organização (5S)</span><span>85%</span></div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 85%;"></div></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="skill-group">
+                        <div class="skill-header"><span>Negociação B2B (Alto Ticket)</span><span>88%</span></div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 88%;"></div></div>
+                    </div>
+                    <div class="skill-group">
+                        <div class="skill-header"><span>Resiliência e Contorno de Objeções</span><span>92%</span></div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 92%;"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCORECARD -->
+        <div class="card">
+            <h2 class="section-title"><i data-lucide="activity"></i> Scorecard Quantitativo Final</h2>
+            <div class="score-dashboard">
+                <div class="score-card">
+                    <span class="score-val">5.0</span>
+                    <span class="score-label">Comportamental</span>
+                </div>
+                <div class="score-card">
+                    <span class="score-val">4.8</span>
+                    <span class="score-label">Técnica (Vendas+Log)</span>
+                </div>
+                <div class="score-card">
+                    <span class="score-val">4.5</span>
+                    <span class="score-label">Role Play</span>
+                </div>
+                <div class="score-card">
+                    <span class="score-val">4.8</span>
+                    <span class="score-label">Alinhamento</span>
+                </div>
+            </div>
+            <div style="margin-top: 3rem; text-align: center; border: 1px dashed var(--live-accent-dim); padding: 2.5rem; border-radius: 20px;">
+                <p style="text-transform: uppercase; letter-spacing: 2px; color: #888; margin-bottom: 0.5rem;">Score Global Ponderado</p>
+                <h3 style="font-size: 4.5rem; color: var(--live-accent); line-height: 1;">4.8 <span style="font-size: 1.5rem; color: #555;">/ 5.0</span></h3>
+            </div>
+        </div>
+
+        <!-- PLANO DE IMERSÃO -->
+        <div class="card test-plan">
+            <h2 class="section-title" style="color: var(--live-accent);"><i data-lucide="zap"></i> Plano de Imersão e Validação (3 Dias)</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4 style="color: #fff;">Dia 1: Aculturação e Catálogo Técnico</h4>
+                    <p class="analytica-text">Imersão no mix de produtos da Goianita Pró. Entendimento do perfil de cliente (Hotelaria/Restaurantes) e parametrização de metas.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4 style="color: #fff;">Dia 2: Teste de Campo e Logística (Balanço)</h4>
+                    <p class="analytica-text"><strong>Manhã:</strong> Acompanhamento de rota externa. <strong>Tarde:</strong> Avaliação prática de organização de estoque e contagem (validação da skill logística para o dia 24).</p>
+                </div>
+                <div class="timeline-item">
+                    <h4 style="color: #fff;">Dia 3: Prospecção Real e Fechamento</h4>
+                    <p class="analytica-text">Execução de rota autônoma com foco em abertura de novos clientes. Reunião final para definição de contrato e alinhamento do apoio ao Balanço.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER ACTIONS -->
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="https://drive.google.com/file/d/16hOBXuqLk1lAOF3duWYv9qiN2YhAXAcF/view?usp=sharing" target="_blank" class="btn-elite">
+                <i data-lucide="external-link"></i> ACESSAR CURRÍCULO COMPLETO
+            </a>
+            <p style="margin-top: 2rem; font-size: 0.8rem; color: #555;">Documento gerado sob as diretrizes do Sistema Elite V6.0 - Live Consultoria</p>
+        </div>
+
+        <footer>
+            <p>Live Consultoria Empresarial | Transformando Potencial em Performance.</p>
+            <p>Confidencial &copy; 2026. Powered by <a href="mailto:cleberdonato@ecossistemalive.com.br">Cléber Donato</a>.</p>
+        </footer>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Animação de entrada
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.8s var(--spring-bounce)';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 150);
+            });
+        });
+    </script>
+</body>
+</html>
